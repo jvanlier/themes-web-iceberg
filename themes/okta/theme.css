@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Okta — Iceberg
 @namespace      local.okta.iceberg
-@version        2.0.9
+@version        2.0.11
 @description    Deep blue-gray backgrounds, cool silver text, and muted Iceberg accents for Okta dashboards and SAML loading screens.
 @author         Local
 ==/UserStyle== */
@@ -169,7 +169,8 @@
 
   /* A light silver backing keeps dark and transparent logos readable. */
   .chiclet--main .app-logo--image,
-  .app-logo--wrapper .app-logo--image {
+  .app-logo--wrapper .app-logo--image,
+  .app-settings-consolidated--drawer-header-app-logo .app-logo--image {
     background-color: #d2d4de !important;
     padding: 6px !important;
     border-radius: 4px !important;
@@ -239,6 +240,13 @@
     box-shadow: 0 6px 20px #0005 !important;
   }
 
+  o-drawer.app-settings--drawer,
+  .consolidated-app-settings--drawer > [slot="content"],
+  .consolidated-app-settings--drawer > [slot="content"] > section,
+  .consolidated-app-settings--drawer [slot="content"] footer {
+    background-color: var(--ib-panel) !important;
+  }
+
   .content-with-date-row {
     background-color: var(--ib-card) !important;
     color: var(--ib-fg) !important;
@@ -283,6 +291,10 @@
   .sort-apps-layout--grid-list-icons-container {
     background-color: var(--ib-panel) !important;
     color: var(--ib-blue) !important;
+  }
+
+  :where(.app-settings--drawer) .MuiButton-secondary {
+    background-color: transparent !important;
   }
 
   .MuiButton-root:hover, .MuiIconButton-root:hover,

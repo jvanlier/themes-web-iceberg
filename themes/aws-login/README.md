@@ -9,4 +9,4 @@ Also matches `clientId` and `callback_url` query parameters before AWS moves the
 
 Themes device authorization and OIDC authorization pages. The AWS access portal has its own dark mode.
 
-![AWS login with the Zenburn theme](screenshot.png)
+![AWS login with the Iceberg theme](screenshot.png)

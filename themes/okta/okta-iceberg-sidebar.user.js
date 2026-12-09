@@ -1,50 +1,51 @@
 // ==UserScript==
-// @name         Okta Zenburn — sidebar support
-// @namespace    local.okta.zenburn
-// @version      1.1.3
+// @name         Okta Iceberg — sidebar support
+// @namespace    local.okta.iceberg
+// @version      2.0.1
 // @description  Applies the companion Stylus theme inside Okta's open shadow roots.
 // @match        https://*.okta.com/app/UserHome*
+// @match        https://*.okta.com/enduser/*
 // @run-at       document-idle
 // @grant        none
 // ==/UserScript==
 
-// Install alongside okta-zenburn.user.css using Tampermonkey or Violentmonkey.
+// Install alongside themes/okta/theme.css using Tampermonkey or Violentmonkey.
 (() => {
   const css = `
     :host {
       color-scheme: dark;
-      color: var(--zb-fg, #eeeede);
-      background-color: var(--zb-bg, #3f3f3f) !important;
+      color: var(--ib-fg, #c6c8d1);
+      background-color: var(--ib-bg, #161821) !important;
     }
     *, *::before, *::after {
-      border-color: var(--zb-border, #858575) !important;
-      scrollbar-color: var(--zb-border, #858575) var(--zb-bg, #3f3f3f);
+      border-color: var(--ib-border, #3e445e) !important;
+      scrollbar-color: var(--ib-border, #3e445e) var(--ib-bg, #161821);
     }
     div, header, main, nav, aside, section, footer, slot {
       background-color: transparent !important;
-      color: var(--zb-fg, #eeeede) !important;
+      color: var(--ib-fg, #c6c8d1) !important;
     }
     :host > div, main {
-      background-color: var(--zb-bg, #3f3f3f) !important;
+      background-color: var(--ib-bg, #161821) !important;
     }
     nav, aside, [role="navigation"], .MuiPaper-root,
     [data-se="sidenav-header-logo-container"],
     [data-se="sidenav-toggle-button"] {
-      background-color: var(--zb-panel, #303030) !important;
+      background-color: var(--ib-panel, #0f1117) !important;
     }
     header, [role="banner"], .MuiAppBar-root,
     div:has(> slot[name="top-nav-left-side"]),
     div:has(> slot[name="top-nav-right-side"]) {
-      background-color: var(--zb-bg, #3f3f3f) !important;
+      background-color: var(--ib-bg, #161821) !important;
       border-bottom: 0 !important;
       box-shadow: none !important;
     }
     h1, h2, h3, p, span, a, button, .MuiTypography-root,
     .MuiSvgIcon-root, .MuiListItemIcon-root {
-      color: var(--zb-fg, #eeeede) !important;
+      color: var(--ib-fg, #c6c8d1) !important;
     }
     svg {
-      color: var(--zb-fg, #eeeede) !important;
+      color: var(--ib-fg, #c6c8d1) !important;
       fill: currentColor !important;
     }
     svg path:not([fill="none"]) {
@@ -54,30 +55,30 @@
       stroke: currentColor !important;
     }
     [data-se="sidenav-toggle-button"]::before {
-      background-color: var(--zb-card, #494949) !important;
-      box-shadow: 0 0 0 1px var(--zb-border, #858575) !important;
+      background-color: var(--ib-card, #1e2132) !important;
+      box-shadow: 0 0 0 1px var(--ib-border, #3e445e) !important;
     }
     [data-se="sidenav-toggle-button"]:hover::before {
-      background-color: var(--zb-selected, #505b4b) !important;
+      background-color: var(--ib-selected, #2a3158) !important;
     }
     button, a { background-color: transparent !important; }
     button:hover, a:hover, .MuiListItemButton-root:hover {
-      background-color: var(--zb-hover, #53534b) !important;
-      color: var(--zb-yellow, #f0dfaf) !important;
+      background-color: var(--ib-hover, #272c42) !important;
+      color: var(--ib-orange, #e2a478) !important;
     }
     [aria-current="page"], [aria-selected="true"], .Mui-selected {
-      background-color: var(--zb-selected, #505b4b) !important;
-      color: var(--zb-green, #afc49f) !important;
+      background-color: var(--ib-selected, #2a3158) !important;
+      color: var(--ib-blue, #84a0c6) !important;
     }
     [aria-current="page"] *, [aria-selected="true"] *, .Mui-selected * {
-      color: var(--zb-green, #afc49f) !important;
+      color: var(--ib-blue, #84a0c6) !important;
     }
     [data-se="sidenav-header-logo"] svg,
     [data-se="sidenav-header-logo"] img {
-      filter: brightness(0) saturate(100%) invert(90%) sepia(12%) !important;
+      filter: brightness(0) saturate(100%) invert(82%) sepia(12%) hue-rotate(180deg) !important;
     }
     :focus-visible {
-      outline: 2px solid var(--zb-yellow, #f0dfaf) !important;
+      outline: 2px solid var(--ib-orange, #e2a478) !important;
       outline-offset: 2px !important;
     }
   `;

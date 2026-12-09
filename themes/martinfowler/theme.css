@@ -1,0 +1,67 @@
+/* ==UserStyle==
+@name           martinfowler.com — Iceberg
+@namespace      local.martinfowler.iceberg
+@version        1.0.0
+@description    Iceberg dark theme for martinfowler.com.
+@author         Jori van Lier
+==/UserStyle== */
+
+@-moz-document domain("martinfowler.com") {
+  html {
+    color-scheme: dark;
+  }
+
+  body,
+  main {
+    background-color: #161821 !important;
+    color: #c6c8d1 !important;
+  }
+
+  /* Article text and headings */
+  main :is(.paperBody, .appendix, .abstract, .precis, h1, h2, h3, h4) {
+    color: #c6c8d1 !important;
+  }
+
+  /* Links */
+  main a {
+    color: #89b8c2 !important;
+  }
+
+  main a:hover,
+  main a:focus-visible {
+    color: #e2a478 !important;
+  }
+
+  /* Sidebars, code blocks, and other panels */
+  main :is(
+    pre, .inline-box, .sidebar, .soundbite,
+    .book-sidebar, .sidebar-image, blockquote.aside,
+    .next-installment, .installment-target,
+    .article-card, .prompt, .response,
+    table.borders, table.dark-head tr:nth-child(even)
+  ) {
+    background-color: #1e2132 !important;
+    color: #c6c8d1 !important;
+  }
+
+  /* Borders and quotes */
+  main :is(blockquote, table, th, td, hr) {
+    border-color: #3e445e !important;
+  }
+
+  /* Search and other controls */
+  input, textarea, select {
+    background-color: #0f1117 !important;
+    color: #c6c8d1 !important;
+    border-color: #3e445e !important;
+  }
+
+  ::selection {
+    background-color: #2a3158;
+    color: #e2a478;
+  }
+
+  main .author .bio {
+    color: #c6c8d1 !important;
+  }
+}

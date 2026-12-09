@@ -1,8 +1,8 @@
 /* ==UserStyle==
-@name           AWS login — Zenburn
-@namespace      local.aws-login.zenburn
-@version        1.0.5
-@description    Zenburn dark theme for AWS login.
+@name           AWS login — Iceberg
+@namespace      local.aws-login.iceberg
+@version        2.0.0
+@description    Iceberg dark theme for AWS login.
 @author         Jori van Lier
 ==/UserStyle== */
 
@@ -10,6 +10,6 @@
   html {
     background-color: #fff !important;
     color-scheme: light !important;
-    filter: invert(0.78) hue-rotate(180deg) sepia(0.16) !important;
+    filter: invert(0.9) sepia(0.22) hue-rotate(180deg) brightness(0.88) !important;
   }
 }

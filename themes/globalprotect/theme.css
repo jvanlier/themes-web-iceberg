@@ -1,8 +1,8 @@
 /* ==UserStyle==
-@name           Palo Alto Networks GlobalProtect — Zenburn
-@namespace      local.globalprotect.zenburn
-@version        1.0.0
-@description    Zenburn dark theme for GlobalProtect authentication pages.
+@name           Palo Alto Networks GlobalProtect — Iceberg
+@namespace      local.globalprotect.iceberg
+@version        2.0.0
+@description    Iceberg dark theme for GlobalProtect authentication pages.
 @author         Jori van Lier
 ==/UserStyle== */
 
@@ -13,70 +13,70 @@
   }
 
   html, body {
-    background: #3f3f3f !important;
-    color: #eeeeDE !important;
+    background: #161821 !important;
+    color: #c6c8d1 !important;
   }
 
   .panel, #content {
-    background: #303030 !important;
-    color: #eeeeDE !important;
-    border: 1px solid #858575 !important;
-    box-shadow: 0 4px 16px #0004 !important;
+    background: #1e2132 !important;
+    color: #c6c8d1 !important;
+    border: 1px solid #3e445e !important;
+    box-shadow: 0 4px 16px #0006 !important;
   }
 
   .panel .message-info, .footer {
-    color: #c0c0ae !important;
+    color: #9a9ca5 !important;
   }
 
   .panel .message-custom, .panel .message-action,
   .panel .message-action-link {
-    color: #eeeeDE !important;
+    color: #c6c8d1 !important;
   }
 
   .panel .message-info-failed, #dError1,
   #login_form h3, #login_form h3 * {
-    color: #dca3a3 !important;
+    color: #e27878 !important;
   }
 
   a, a:visited, #content h1, #content b {
-    color: #9fc5c5 !important;
+    color: #89b8c2 !important;
   }
 
   a:hover {
-    color: #f0dfaf !important;
+    color: #e2a478 !important;
   }
 
   .button-parent a {
-    background: #505b4b !important;
-    color: #eeeeDE !important;
-    border: 1px solid #afc49f !important;
+    background: #2a3158 !important;
+    color: #c6c8d1 !important;
+    border: 1px solid #84a0c6 !important;
   }
 
   .button-parent a:hover {
-    background: #53534b !important;
-    color: #f0dfaf !important;
+    background: #3d425b !important;
+    color: #e2a478 !important;
   }
 
   a:focus-visible {
-    outline: 2px solid #f0dfaf !important;
+    outline: 2px solid #e2a478 !important;
     outline-offset: 4px !important;
   }
 
   .footer {
-    background: #303030 !important;
+    background: #0f1117 !important;
   }
 
   .footer hr {
-    border-color: #858575 !important;
+    border-color: #3e445e !important;
     opacity: 1 !important;
   }
 
   .primary-logo, .footer .logo {
-    filter: brightness(0) invert(0.87) sepia(0.15) !important;
+    filter: brightness(0) invert(0.82) sepia(0.12) hue-rotate(180deg) !important;
   }
 
   ::selection {
-    background: #505b4b !important;
-    color: #f0dfaf !important;
+    background: #2a3158 !important;
+    color: #e2a478 !important;
   }
 }

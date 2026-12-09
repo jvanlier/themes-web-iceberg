@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Okta Iceberg — sidebar support
 // @namespace    local.okta.iceberg
-// @version      2.0.1
+// @version      2.0.4
 // @description  Applies the companion Stylus theme inside Okta's open shadow roots.
 // @match        https://*.okta.com/app/UserHome*
 // @match        https://*.okta.com/enduser/*
@@ -39,6 +39,35 @@
       background-color: var(--ib-bg, #161821) !important;
       border-bottom: 0 !important;
       box-shadow: none !important;
+    }
+    :host(.app-settings--drawer),
+    :host(.app-settings--drawer) > div,
+    :host(.app-settings--drawer) :is(main, header, dialog, [role="dialog"]),
+    :host(.app-settings--drawer) :has(> slot[name="header"], > slot[name="content"]) {
+      background-color: var(--ib-panel, #0f1117) !important;
+    }
+    /* Okta's close icon is a background image with a hard-coded dark fill. */
+    :host(.app-settings--drawer) [data-se="drawer--close-button"] {
+      position: relative;
+      background-image: none !important;
+    }
+    :host(.app-settings--drawer) [data-se="drawer--close-button"]::before,
+    :host(.app-settings--drawer) [data-se="drawer--close-button"]::after {
+      content: "";
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 14px;
+      height: 2px;
+      border-radius: 1px;
+      background-color: currentColor;
+      translate: -50% -50%;
+      pointer-events: none;
+    }
+    :host(.app-settings--drawer) [data-se="drawer--close-button"]::before {
+      rotate: 45deg;
+    }
+    :host(.app-settings--drawer) [data-se="drawer--close-button"]::after {
+      rotate: -45deg;
     }
     h1, h2, h3, p, span, a, button, .MuiTypography-root,
     .MuiSvgIcon-root, .MuiListItemIcon-root {
@@ -83,14 +112,26 @@
     }
   `;
   const watched = new WeakSet();
+  const pendingDrawers = new WeakSet();
+  const drawer = 'o-drawer.app-settings--drawer';
+
+  function scanHost(host) {
+    if (host.shadowRoot) {
+      watch(host.shadowRoot);
+    } else if (host.matches(drawer) && !host.classList.contains('hydrated') && !pendingDrawers.has(host)) {
+      pendingDrawers.add(host);
+      // A lazy Stencil component can attach its shadow root after it is added to the DOM.
+      const hydration = new MutationObserver(() => {
+        if (host.shadowRoot) watch(host.shadowRoot);
+        if (host.shadowRoot || host.classList.contains('hydrated')) hydration.disconnect();
+      });
+      hydration.observe(host, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
 
   function scan(node) {
-    if (node.nodeType === Node.ELEMENT_NODE && node.shadowRoot) {
-      watch(node.shadowRoot);
-    }
-    node.querySelectorAll?.('[data-odyssey-react-web-component]').forEach(host => {
-      if (host.shadowRoot) watch(host.shadowRoot);
-    });
+    if (node.nodeType === Node.ELEMENT_NODE) scanHost(node);
+    node.querySelectorAll?.(`[data-odyssey-react-web-component], ${drawer}`).forEach(scanHost);
   }
 
   function watch(root) {

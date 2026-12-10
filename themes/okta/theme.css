@@ -1,13 +1,15 @@
 /* ==UserStyle==
 @name           Okta — Iceberg
 @namespace      local.okta.iceberg
-@version        2.0.11
-@description    Deep blue-gray backgrounds, cool silver text, and muted Iceberg accents for Okta dashboards and SAML loading screens.
+@version        2.0.16
+@description    Deep blue-gray backgrounds, cool silver text, and muted Iceberg accents for Okta dashboards, sign-in, and SAML loading screens.
 @author         Local
 ==/UserStyle== */
 
 @-moz-document regexp("^https://([a-z0-9-]+[.])*okta[.]com/app/UserHome.*"),
                regexp("^https://([a-z0-9-]+[.])*okta[.]com/enduser/.*"),
+               regexp("^https://([a-z0-9-]+[.])*okta[.]com/login/token/redirect([?#].*)?$"),
+               regexp("^https://([a-z0-9-]+[.])*okta[.]com/oauth2/v1/authorize([?#].*)?$"),
                regexp("^https://([a-z0-9-]+[.])*okta[.]com/app/[^/?#]+/[^/?#]+/sso/saml([?#].*)?$") {
   :root {
     color-scheme: dark !important;
@@ -97,8 +99,9 @@
     fill: var(--ib-muted) !important;
   }
 
-  /* Blend the GIF's white backing into the dark page after inversion. */
-  #okta-interstitial-wrap .new-img {
+  /* Blend the loading graphics' white backing into the dark surface. */
+  #okta-interstitial-wrap .new-img,
+  #okta-sign-in .loopback-content > .spinner {
     filter: grayscale(1) invert(1) !important;
     mix-blend-mode: screen !important;
   }
@@ -351,7 +354,8 @@
     color: #b3c3cc !important;
   }
 
-  .MuiAlert-standardError, .MuiAlert-filledError {
+  .MuiAlert-standardError, .MuiAlert-filledError,
+  #okta-sign-in .okta-form-infobox-error {
     background: #53343b !important;
     color: #ceb0b6 !important;
   }
@@ -384,10 +388,33 @@
     mix-blend-mode: lighten !important;
   }
 
+  #okta-sign-in .okta-verify-container .link-button {
+    background: var(--ib-panel) !important;
+    color: var(--ib-cyan) !important;
+  }
+
+  #okta-sign-in .okta-verify-container .link-button:hover {
+    background: var(--ib-hover) !important;
+    color: var(--ib-orange) !important;
+  }
+
+  #okta-sign-in .okta-verify-container .okta-verify-authenticator {
+    filter: invert(1) hue-rotate(180deg) !important;
+  }
+
+  #okta-sign-in .separation-line > span {
+    background: var(--ib-card) !important;
+    color: var(--ib-muted) !important;
+  }
+
   .okta-form-title, .o-form-head,
   .okta-form-label, .o-form-label label,
   .custom-checkbox label {
     color: var(--ib-fg) !important;
+  }
+
+  #okta-sign-in .okta-form-infobox-error > p {
+    color: inherit !important;
   }
 
   .o-form-explain, .footer-container p, .footer-container .copyright {

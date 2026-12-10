@@ -1,6 +1,6 @@
 # Okta
 
-URLs: `https://*.okta.com/app/UserHome*`, `https://*.okta.com/enduser/*`, and `https://*.okta.com/app/*/*/sso/saml*`
+URLs: `https://*.okta.com/app/UserHome*`, `https://*.okta.com/enduser/*`, `https://*.okta.com/app/*/*/sso/saml*`, `https://*.okta.com/login/token/redirect`, and `https://*.okta.com/oauth2/v1/authorize` (including query strings).
 
 ![Okta dashboard with the Iceberg theme](screenshot.png)
 

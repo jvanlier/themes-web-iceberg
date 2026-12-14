@@ -8,7 +8,10 @@ Themes live in `themes/<name>`. In this dir, the minimal contents are:
 
 If more files are needed, e.g. JavaScript, add them following existing conventions.
 
-After updating a theme, instruct the user to run `cat themes/<name>/theme.css|pbcopy`, paste it into Stylus, and try it.
+After updating a theme, instruct the user to run the appropriate command in a fenced code block, paste the result, and try it:
+
+- For `theme.css`, run `cat themes/<name>/theme.css|pbcopy` and paste into Stylus.
+- For a userscript, run `cat themes/<name>/<script>.user.js|pbcopy` and paste into Violentmonkey.
 
 Screenshots should also be displayed in `GALLERY.md`; keep the headings alphabetically ordered.
 

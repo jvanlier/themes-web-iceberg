@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Okta Iceberg — sidebar support
 // @namespace    local.okta.iceberg
-// @version      2.0.4
+// @version      2.0.5
 // @description  Applies the companion Stylus theme inside Okta's open shadow roots.
 // @match        https://*.okta.com/app/UserHome*
 // @match        https://*.okta.com/enduser/*
@@ -102,9 +102,14 @@
     [aria-current="page"] *, [aria-selected="true"] *, .Mui-selected * {
       color: var(--ib-blue, #84a0c6) !important;
     }
-    [data-se="sidenav-header-logo"] svg,
-    [data-se="sidenav-header-logo"] img {
+    [data-se="sidenav-header-logo"] svg {
       filter: brightness(0) saturate(100%) invert(82%) sepia(12%) hue-rotate(180deg) !important;
+    }
+    [data-se="sidenav-header-logo"] img {
+      background-color: #d2d4de !important;
+      padding: 6px !important;
+      border-radius: 4px !important;
+      box-sizing: border-box !important;
     }
     :focus-visible {
       outline: 2px solid var(--ib-orange, #e2a478) !important;
